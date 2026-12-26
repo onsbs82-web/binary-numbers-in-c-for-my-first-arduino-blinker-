@@ -1,7 +1,7 @@
 #include <stdio.h>
 
 
-void aff(int p[4],int t[4]){
+void aff( const int p[4],const int t[4]){
     int a=0;
     for(int i=0;i<4;i++){
         printf("%d",p[i]);
@@ -20,38 +20,22 @@ void aff(int p[4],int t[4]){
 //k=0
 
 
-int  main(){
+int main(void) {
+    const int t[4] = {1, 2, 4, 8};
+    int p[4] = {0, 0, 0, 0};
 
-    int t[]={1,2,4,8};
+    for (int count = 0; count < 16; count++) {
+        aff(p, t);
 
-    int j,b;
-    for(int i=0;i<4;i++){
-        int p[]={0,0,0,0};
-        p[i]=1;
-        aff(p,t);
-        for(int k=0;k<i;k++){
-            p[k]=1;
-            aff(p,t);
-            p[k]=0;
-
-                }
-
-        if(i>1){
-            for(int k=0;k<i;k++){
-            p[k]=1;
+        // Add 1 to the binary counter p (with carry)
+        for (int i = 0; i < 4; i++) {
+            if (p[i] == 0) {
+                p[i] = 1;
+                break;
+            }
+            p[i] = 0;
         }
-        aff(p,t);
-        }
-
-
-        }
-        for (int i = 0; i < 3; i++) {
-        int p[] = {1, 1, 1, 1};
-        p[i] = 0;
-        aff(p, t); // Prints 14 (1110), 13 (1101), 11 (1011)
     }
-
-
 
     return 0;
 }
